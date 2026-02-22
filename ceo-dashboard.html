@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEO Dashboard - Peaky Scouts</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-fleur-de-lis" style="font-size: 40px; color: white;"></i>
+                </div>
+                <h1 class="brand-text">PEAKY SCOUTS</h1>
+                <p class="brand-subtitle">CEO Panel</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="fas fa-users"></i> Team Leaders</a>
+                <a href="#" class="nav-item"><i class="fas fa-user-plus"></i> Recruiters</a>
+                <a href="#" class="nav-item"><i class="fas fa-gift"></i> Offers</a>
+                <a href="#" class="nav-item"><i class="fas fa-percentage"></i> Commissions</a>
+                <a href="../index.html" class="nav-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <h1 class="page-title">CEO Dashboard</h1>
+                <div class="header-actions">
+                    <div class="lang-switcher">
+                        <button class="lang-btn active">EN</button>
+                        <button class="lang-btn">AR</button>
+                    </div>
+                    <div class="user-menu">
+                        <div class="user-avatar">CEO</div>
+                        <span>Chief Executive</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Team Leaders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-plus"></i></div>
+                    <div class="stat-value">48</div>
+                    <div class="stat-label">Recruiters</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Total Deals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-value">$24K</div>
+                    <div class="stat-label">Commissions</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Team Performance</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Team Leader</th><th>Recruiters</th><th>Deals</th><th>Commission</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ahmed Hassan</td>
+                            <td>8</td>
+                            <td>45</td>
+                            <td>$8,500</td>
+                            <td><span class="badge badge-approved">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sarah Mohamed</td>
+                            <td>6</td>
+                            <td>32</td>
+                            <td>$6,200</td>
+                            <td><span class="badge badge-approved">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

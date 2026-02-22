@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Recruiter - Peaky Scouts</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="login-logo-img">
+                    <i class="fas fa-fleur-de-lis" style="font-size: 50px; color: white;"></i>
+                </div>
+                <h1 class="brand-text">PEAKY SCOUTS</h1>
+                <p class="made-with">Made with <span>Thomas</span></p>
+            </div>
+
+            <h2 style="text-align: center; margin-bottom: 20px;">Register as Recruiter</h2>
+
+            <form onsubmit="registerRecruiter(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="password" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Team Leader Code</label>
+                    <input type="text" class="form-input" id="teamCode" placeholder="Enter Team Leader Code" required>
+                    <small style="color: var(--text-secondary);">Get code from your Team Leader</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    Submit Registration
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="../index.html" style="color: var(--neon-purple);">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function registerRecruiter(e) {
+            e.preventDefault();
+            const teamCode = document.getElementById('teamCode').value;
+
+            // In real app, validate against team leaders
+            const user = {
+                id: Date.now(),
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                role: 'recruiter',
+                status: 'pending',
+                teamCode: teamCode
+            };
+
+            let pending = JSON.parse(localStorage.getItem('pendingUsers') || '[]');
+            pending.push(user);
+            localStorage.setItem('pendingUsers', JSON.stringify(pending));
+
+            alert('Registration submitted! Waiting for approval.');
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

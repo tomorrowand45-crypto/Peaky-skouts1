@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peaky Scouts - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="login-logo-img">
+                    <i class="fas fa-fleur-de-lis" style="font-size: 50px; color: white;"></i>
+                </div>
+                <h1 class="brand-text">PEAKY SCOUTS</h1>
+                <p class="made-with">Made with <span>Thomas</span></p>
+            </div>
+
+            <div class="lang-switcher" style="justify-content: center; margin-bottom: 20px;">
+                <button class="lang-btn active" onclick="setLang('en')">English</button>
+                <button class="lang-btn" onclick="setLang('ar')">العربية</button>
+            </div>
+
+            <h2 style="text-align: center; margin-bottom: 20px;" data-i18n="signIn">Sign In</h2>
+
+            <div class="role-selector">
+                <div class="role-card" onclick="selectRole('coFounder')" id="role-coFounder">
+                    <i class="fas fa-crown"></i>
+                    <h4 data-i18n="coFounder">Co-Founder</h4>
+                </div>
+                <div class="role-card" onclick="selectRole('ceo')" id="role-ceo">
+                    <i class="fas fa-user-tie"></i>
+                    <h4 data-i18n="ceo">CEO</h4>
+                </div>
+                <div class="role-card" onclick="selectRole('teamLeader')" id="role-teamLeader">
+                    <i class="fas fa-users"></i>
+                    <h4 data-i18n="teamLeader">Team Leader</h4>
+                </div>
+                <div class="role-card" onclick="selectRole('recruiter')" id="role-recruiter">
+                    <i class="fas fa-user-plus"></i>
+                    <h4 data-i18n="recruiter">Recruiter</h4>
+                </div>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="email">Email</label>
+                    <input type="email" class="form-input" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="password">Password</label>
+                    <input type="password" class="form-input" id="password" required>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" style="accent-color: var(--primary-purple);">
+                        <span style="color: var(--text-secondary); font-size: 14px;" data-i18n="rememberMe">Remember me</span>
+                    </label>
+                    <a href="#" style="color: var(--neon-purple); font-size: 14px; text-decoration: none;" data-i18n="forgotPassword">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;" data-i18n="signIn">
+                    Sign In
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px; color: var(--text-secondary);">
+                <span data-i18n="noAccount">Don't have an account?</span>
+                <div style="margin-top: 10px; display: flex; gap: 10px; justify-content: center;">
+                    <a href="register-teamleader.html" class="btn btn-outline" style="font-size: 12px;" data-i18n="teamLeader">Team Leader</a>
+                    <a href="register-recruiter.html" class="btn btn-outline" style="font-size: 12px;" data-i18n="recruiter">Recruiter</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        let selectedRole = '';
+
+        function selectRole(role) {
+            selectedRole = role;
+            document.querySelectorAll('.role-card').forEach(card => card.classList.remove('active'));
+            document.getElementById('role-' + role).classList.add('active');
+
+            if (role === 'coFounder') {
+                document.getElementById('email').value = 'thomasamir244@gmail.com';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            if (!selectedRole) {
+                alert('Please select a role');
+                return;
+            }
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            PeakyScouts.login(email, password, selectedRole);
+        }
+
+        function setLang(lang) {
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            location.reload();
+        }
+
+        const savedLang = localStorage.getItem('lang') || 'en';
+        document.documentElement.lang = savedLang;
+        document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        const btnIndex = savedLang === 'en' ? 1 : 2;
+        const btn = document.querySelector(`.lang-btn:nth-child(${btnIndex})`);
+        if(btn) btn.classList.add('active');
+    </script>
+</body>
+</html>
